@@ -28,7 +28,7 @@ export class Transmission{
     game.pressed.clear()
     game.hud.hideTip()
     $('toast').hidden=true
-    view.detail?.avatar?.release()
+    view.avatar?.release()
     view.pointer=null
     view.pointers.clear()
     view.inputBlocked=true

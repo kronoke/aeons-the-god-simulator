@@ -20,7 +20,7 @@ Choose the length, conflict level, natural activity and starting world. The camp
 | Pause or resume | **Space** |
 | Adjust speed | **[** and **]** |
 | Intervene or inspect destructive powers | **J** |
-| Walk a settlement in first person | **I** |
+| Walk a settlement or station in first person | **I** |
 | Inspect leaders and government | **P** |
 | Visit an orbital station | **O** |
 | Dock or launch Starling | **D** in station view |
@@ -29,6 +29,8 @@ Choose the length, conflict level, natural activity and starting world. The camp
 | Get help | **?** |
 
 On the **Universe** and **Galaxy** maps, select a light and press **Enter** to go deeper. Drag to orbit, right-drag to pan and scroll to zoom. Press **X** for free camera movement with **WASD** and **Q/E**. Save a location or enter its code in **Locations** to find it again in the same universe.
+
+Visit a station with **O**. Choose a completed module and press **I** to walk there. Use **WASD** to move, **Shift** to run, and **F** to talk to the crew or use a console. The gold line on the deck map leads to your docked ship. Press **I** again for the exterior view.
 
 The map is fictional. Civilizations spread across 72 charted galaxies. Beyond them, the game generates survey galaxies, stars, moons, landscapes and climates from stable coordinates.
 

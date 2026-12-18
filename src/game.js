@@ -228,6 +228,14 @@ export class Game {
     this.brush?.close()
     this.tour.stop()
     this.panels.close()
+    if(this.view.station&&!this.view.flight&&!Number.isInteger(i)){
+      const visit=this.view.station
+      this.power=null
+      if(visit.avatar)visit.endWalk()
+      else visit.startWalk()
+      this.refresh();this.save()
+      return
+    }
     if(this.view.flight){
       const p=this.view.flight.target
       if(!p.mapped||p.ix<0||!this.u.getWorld(p.id,p.ix)){
@@ -421,8 +429,9 @@ export class Game {
     this.brush?.close()
     if(this.u.ended)return
     if(ref&&!reachable(this.u,ref)){this.hud.toast('That destination has gone dark.','eclipse');return}
+    this.view.station?.endWalk()
     if(this.view.station?.dock>=0)this.view.station.toggleDock()
-    this.view.detail?.avatar?.release()
+    this.view.avatar?.release()
     this.tour.stop();this.power=null;this.panels.close()
     this.pressed.clear()
     this.view.launch(this.u)
@@ -713,7 +722,7 @@ export class Game {
   }
   confirm(title,body,accept,run) {
     this.brush?.close()
-    this.view.detail?.avatar?.suspendLook()
+    this.view.avatar?.suspendLook()
     this.waiting=run
     this.beforeDialog=document.activeElement
     this.hud.hideTip()
@@ -739,7 +748,7 @@ export class Game {
     this.refresh()
   }
   homeReset() {
-    if(!this.view.flight&&this.view.detail?.avatar){this.view.detail.avatar.reset();return}
+    if(!this.view.flight&&this.view.avatar){this.view.avatar.reset();return}
     if(this.view.flight){this.view.flight.jump(this.view.flight.target);return}
     this.view.reset()
     if(this.view.station){this.panels.close();this.refresh();return}
@@ -776,9 +785,10 @@ export class Game {
         break
       }
       case 'walk':this.walk();break
-      case 'phase':this.view.detail?.avatar?.toggle();break
+      case 'phase':this.view.avatar?.toggle();break
       case 'interact':{
         const v=this.view,d=v.detail
+        if(v.station?.avatar)return v.station.avatar.interact(this)
         if(!d?.avatar)return
         const star=d.weather.firmament.hit(d,v.w/2,v.h/2)
         if(star&&!d.avatar.neighbor&&!d.avatar.door)this.startFlight(star)
@@ -888,7 +898,8 @@ export class Game {
         else if(this.tour.active)this.tour.stop()
         else if(this.view.chart?.free)this.view.chart.command(this,'free')
         else if(this.view.station){
-          if(this.view.station.selection)this.homeReset()
+          if(this.view.station.avatar)this.walk()
+          else if(this.view.station.selection)this.homeReset()
           else this.leaveStation()
         }
         else if(this.view.detail){
@@ -1063,11 +1074,11 @@ export class Game {
   syncInput(gesture=false) {
     const v=this.view,d=v.detail
     v.inputBlocked=!!(this.panels.type||this.waiting||this.setup||this.replaying||this.transmission||this.terminating||d?.avatar&&d.showPowers)
-    if(!d?.avatar||v.flight)return
-    if(v.inputBlocked)d.avatar.suspendLook()
+    if(!v.avatar||v.flight)return
+    if(v.inputBlocked)v.avatar.suspendLook()
     // Request mouse look while the click or key that dismissed the final
     // menu still counts as a user gesture. Rendering cannot do this later.
-    else if(gesture)d.avatar.resumeLook()
+    else if(gesture)v.avatar.resumeLook()
   }
   bind() {
     this.view.enterDetail=(i,wheel)=>this.visit(i,wheel)
@@ -1088,7 +1099,7 @@ export class Game {
     },{once:true})
     document.addEventListener('pointermove',()=>this.wake())
     document.addEventListener('mousemove',e=>{
-      if(document.pointerLockElement===this.view.canvas&&!this.view.inputBlocked&&this.view.detail?.avatar&&!this.view.flight)this.view.detail.avatar.look(e.movementX,e.movementY)
+      if(document.pointerLockElement===this.view.canvas&&!this.view.inputBlocked&&this.view.avatar&&!this.view.flight)this.view.avatar.look(e.movementX,e.movementY)
     })
     document.addEventListener('fullscreenchange',()=>{this.fullscreen=!!document.fullscreenElement;this.hud.top()})
     window.addEventListener('keydown',e=>{
@@ -1109,7 +1120,7 @@ export class Game {
         if(e.key==='Escape')this.setup.cancel()
         return
       }
-      if(e.key==='Escape'&&document.pointerLockElement){this.view.detail?.avatar?.release();return}
+      if(e.key==='Escape'&&document.pointerLockElement){this.view.avatar?.release();return}
       if(e.key==='Escape'){this.action('escape');return}
       if(e.ctrlKey||e.metaKey||e.altKey||this.waiting||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
       // Let native disclosures use Space and Enter without advancing the clock.
@@ -1128,7 +1139,7 @@ export class Game {
           e.preventDefault();this.pressed.add(s);return
         }
       }
-      if(!this.view.flight&&this.view.detail?.avatar){
+      if(!this.view.flight&&this.view.avatar){
         if(['w','a','s','d','q','e','shift'].includes(s)){
           e.preventDefault();this.pressed.add(s);return
         }
@@ -1169,10 +1180,10 @@ export class Game {
     window.addEventListener('keyup',e=>this.pressed.delete(e.key.toLowerCase()))
     window.addEventListener('blur',()=>{
       this.pressed.clear()
-      this.view.detail?.avatar?.release()
+      this.view.avatar?.release()
     })
     document.addEventListener('visibilitychange',()=>{
-      if(document.hidden)this.view.detail?.avatar?.release()
+      if(document.hidden)this.view.avatar?.release()
       this.advance();this.save()
       this.realLast=Date.now()
     })
@@ -1215,6 +1226,7 @@ export class Game {
         return
       }
       if(this.view.station){
+        if(this.view.station.avatar)return this.view.station.avatar.capture()
         if(n)this.select(n)
         else{
           const ref=this.view.starAt(x,y)

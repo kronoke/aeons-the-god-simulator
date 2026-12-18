@@ -111,6 +111,14 @@ with an orbital station, choose Approach station. The first docking bay
 opens with module four. Press D to dock the Starling or launch it again.
 Check the manifest if a bay is damaged or space weather halts arrivals.
 
+From station view, press I to appear on a completed deck. You can do this
+even before a docking bay opens. Follow the signs above the skybridges, or
+select a module in the manifest to teleport. If you docked, the gold line
+on the deck map leads to Starling. Face a crewmate, a computer or your
+ship and press F to interact. Press J to target your current module.
+A damaged bay can release Starling while you stay aboard. Press I again
+to return to the exterior view. While walking, D always moves you right.
+
 The fictional universe has 72 simulated galaxies and 2,304 star systems
 with planets and moons. Free flight also generates distant survey
 destinations. These have scenery and local weather. Population, settlement
@@ -127,7 +135,8 @@ USEFUL KEYS
   [ or ]                    Slower or faster
   G, Home, R                First settlement, original planet, recenter
   A, B, C                   Atlas, Awareness, Chronicle
-  O, D                      Visit a station, dock or launch
+  O, D                      Visit a station, dock or launch from outside
+  I, F, N                   Walk or leave, interact, toggle spirit form
   T, H                      Toggle tour, hide or show controls
   M, F                      Sound, fullscreen
   Tab, Enter                Move between controls, activate a control

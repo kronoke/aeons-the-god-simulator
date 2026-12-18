@@ -144,6 +144,7 @@ export class View {
     const {targetYaw:yaw,targetPitch:pitch,targetZoom:zoom,tilt,center,track}=this.nav
     return {station:this.station?.snapshot(),flight:this.flight?.snapshot(),chart:this.mode>=2?this.object.snapshot():undefined,remote:this.remote?compact(this.remote):undefined,pins:this.pins,mode:this.mode,id:this.id,ix:this.ix,yaw,pitch,zoom,tilt,center:center.toArray(),track,focus:this.object?.focus||0,visit:this.detail?.snapshot()||null}
   }
+  get avatar(){return this.station?.avatar||this.detail?.avatar}
   get chart(){return this.mode>=2&&!this.flight&&this.object?.chosen?this.object:null}
   enterStation(u,state){
     if(!this.object.port?.state)return
@@ -289,6 +290,7 @@ export class View {
     if(this.flight)return this.flight.hit(x,y)
     if(this.chart)return this.chart.hit(x,y)
     if(this.detail)return this.detail.hit(x,y)
+    if(this.avatar)return null
     let best=Infinity,result
     for(const n of this.nodes) {
       const d=Math.hypot(x-n.x,y-n.y)
@@ -354,8 +356,8 @@ export class View {
       this.dragged=false
       c.classList.remove('dragging')
       if(document.pointerLockElement!==c)return
-      if(!this.detail?.avatar||this.flight||!document.hasFocus())document.exitPointerLock()
-      else if(this.inputBlocked)this.detail.avatar.suspendLook()
+      if(!this.avatar||this.flight||!document.hasFocus())document.exitPointerLock()
+      else if(this.inputBlocked)this.avatar.suspendLook()
     })
     for(const type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,e=>{
       if(!this.pointers.has(e.pointerId))return
@@ -385,6 +387,7 @@ export class View {
     this.object.update(time,n,this.survey||u,dt)
     this.object.placeCamera(this.cam,n,time)
     if(this.station?.check()){
+      if(this.station.avatar)return this.station.avatar.draw(time,dt)
       this.nodes=this.station.update(this.cam,time,dt)
       this.renderer.info.reset()
       this.renderer.clear()

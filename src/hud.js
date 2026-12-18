@@ -326,6 +326,7 @@ export class HUD {
     }else html+='<div class="portPart">'+watts(s.watts)+' · '+(s.count===61?'Fully built':'In service')+'</div>'
     html+='<div class="shipLine">'+icon('spark',14)+'Starling · '+(v.dock>=0?(v.docked?'Docked':'Approaching')+' · '+dockName(v.dock):'In flight')+'</div>'
     html+='<button class="dockButton" data-action="dock" '+(v.dock<0&&next<0?'disabled':'')+attr('Starling','D · Dock or launch your personal ship.')+'>'+icon('rocket',16)+esc(bay)+'</button>'
+    html+='<button class="deckButton" data-action="walk">'+icon('person',16)+'Walk aboard · I</button>'
     html+='<div class="govLinks"><button data-panel="manifest">'+icon('book',15)+'Manifest</button><button data-panel="divinity">'+icon('spark',15)+'Powers</button></div>'
     put('summary',html+'</div>')
     put('quick',m?'<button class="minorBtn" data-action="resetCamera">'+icon('back',15)+'Whole station</button>':'')

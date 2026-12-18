@@ -96,7 +96,7 @@ function fox(seed,biome,antlers) {
 }
 
 
-function automaton(k,flying) {
+export function automaton(k,flying) {
   const root=new T.Group(),body=new T.Group(),limbs=[],rotors=[]
   root.add(body)
   const f=new T.Matrix4(),hull=0xefe5cc,alloy=0x35495d,brass=0xf1ac46,light=0x72ffea

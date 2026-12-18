@@ -254,6 +254,8 @@ export class Panels {
       'Press V and select a star to travel. Use Fly to for a gradual approach or Jump to arrive immediately. Backspace retraces your route.',
       'Choose Visit world to stay at your destination. Press V again to leave flight and return to the view you started from.',
       'At a settled planet with a station, choose Approach station. Press D to dock or launch. The first bay opens when the fourth module is finished.',
+      'Press I to appear aboard the selected module or your docked ship. Walk through the marked skybridges, or select a module in the manifest to jump there.',
+      'Press F near crew, terminals and Starling to interact. In first person D moves right. Press I again to use the external docking controls.',
       'If the bay is offline, check the manifest for damage or a weather delay.'
     ]))
     let powers=text('Select a power, then its target. Press Esc to cancel. Open Powers to paint a world, help a town recover or set its people back.')
@@ -313,10 +315,8 @@ export class Panels {
     }
     a.brush?.close()
     if(a.power){a.power=null;a.hud.powers()}
-    if(a.view.detail?.avatar){
-      a.view.detail.showPowers=false
-      a.view.detail.avatar.suspendLook()
-    }
+    if(a.view.detail?.avatar)a.view.detail.showPowers=false
+    a.view.avatar?.suspendLook()
     this.type=type;this.i=i;this.citizen=navigation?.citizen
     this.plans.clear()
     this.query=navigation?.query??''
@@ -695,7 +695,8 @@ export class Panels {
   }
   manifest(a,u,v,c){
     const visit=v.station,port=visit.port,s=port.state
-    let html=action('Whole station','data-action="resetCamera"','orbit')
+    let html=visit.avatar?action('Return to station view · I','data-action="walk"','orbit'):
+      action('Walk aboard · I','data-action="walk"','person')+action('Whole station','data-action="resetCamera"','orbit')
     html+=row('Founded','Year '+format(yearAt(s.founded)))+row('Crew',format(s.crew)+' / '+format(s.capacity),'people')
     html+=row('Solar power',watts(s.watts),'zap')+row('Material reserve',s.cargo.toFixed(1)+' loads','layers')
     html+=row('Working modules',s.count-s.offline+' / '+s.count)+row('Ships in service',s.flights+' / '+s.fleet,'rocket')
@@ -710,6 +711,7 @@ export class Panels {
     html+=segment('Fleet · '+s.fleet)
     for(const m of port.ships)html+=nav(m.name,shipRole(m.i)+' · '+stateOf(m.scar),'data-node="ship" data-id="'+m.i+'"','rocket',m.scar?'#ff926a':'#95d6ed')
     html+=segment('Modules · '+s.count)
+    if(visit.avatar)html+=text('Select a completed module to walk there. Selecting a ship or construction site returns you to station view.')
     for(const m of port.list){
       if(m.building)continue
       const spec=moduleInfo(m.i)

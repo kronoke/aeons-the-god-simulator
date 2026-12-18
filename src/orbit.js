@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {StationWalk} from './stationWalk.js'
 import {starling} from './starling.js'
 import {berth,anchors,dockName} from './stationLayout.js'
 export {berth,dockName}
@@ -267,7 +268,7 @@ export class OrbitalPort{
     this.platform=new T.Group()
     this.orbit.add(this.platform)
     this.platform.position.z=1.31
-    this.platform.rotation.x=Math.PI/2
+    this.platform.rotation.x=.54
     this.platform.scale.setScalar(portUnit)
     this.path=ellipse(1.31,1.31,0,0xffce83,.32,210)
     this.root.add(this.path)
@@ -401,9 +402,20 @@ export class StationVisit{
     }
     if(this.asset(state.kind,state.i))this.selection={kind:state.kind,i:state.i}
     this.snap=true
+    this.avatar=null
+    if(state.avatar)this.startWalk(state.avatar)
+  }
+  startWalk(state){
+    if(!this.port.state||this.avatar)return
+    if(this.dock>=0)this.berthing=1
+    this.avatar=new StationWalk(this,state)
+  }
+  endWalk(){
+    if(!this.avatar)return
+    this.avatar.destroy();this.avatar=null;this.snap=true
   }
   snapshot(){
-    return {...this.selection,yaw:this.yaw%TAU,pitch:this.pitch,zoom:this.zoom,dock:this.dock}
+    return {...this.selection,yaw:this.yaw%TAU,pitch:this.pitch,zoom:this.zoom,dock:this.dock,avatar:this.avatar?.snapshot()}
   }
   asset(kind,i){
     if(!Number.isInteger(i)||i<0)return null
@@ -413,14 +425,21 @@ export class StationVisit{
   get nextBay(){return availableDock(this.port.state,this.selection?.kind==='module'?this.selection.i:-1)}
   get docked(){return this.dock>=0&&this.berthing>=.999}
   select(kind,i){
-    if(!this.asset(kind,i))return
+    const asset=this.asset(kind,i)
+    if(!asset)return
+    if(this.avatar){
+      if(kind==='module'&&!asset.building)return this.avatar.moveTo(i)
+      this.endWalk()
+    }
     this.selection={kind,i};this.zoom=1
   }
-  toggleDock(){
+  toggleDock(emergency=false){
+    if(!emergency)this.endWalk()
     if(this.dock>=0){
       const bay=this.dock
       this.dock=-1;this.depart=bay
-      this.reset()
+      if(!this.avatar)this.reset()
+      if(emergency){this.berthing=0;this.port.reserved=-1}
       return 'Launching from '+dockName(bay)+'.'
     }
     const i=this.nextBay
@@ -435,15 +454,15 @@ export class StationVisit{
     const s=this.port.state
     if(!s){this.view.endStation();this.view.alert?.('The station has gone offline. You returned to orbit.');return false}
     if(this.dock>=0&&!intactBay(s,this.dock)){
-      this.toggleDock()
+      this.toggleDock(true)
       this.view.alert?.('This bay lost power. Starling launched safely.')
     }
     if(this.selection&&!this.current)this.reset()
     return true
   }
   reset(){this.selection=null;this.zoom=1;this.pitch=.67;this.yaw=.74}
-  orbit(dx,dy){this.yaw-=dx*.006;this.pitch=clamp(this.pitch+dy*.005,.066,1.56)}
-  zoomBy(factor){this.zoom=clamp(this.zoom*factor,.35,9)}
+  orbit(dx,dy){if(this.avatar)return this.avatar.look(dx,dy);this.yaw-=dx*.006;this.pitch=clamp(this.pitch+dy*.005,.066,1.56)}
+  zoomBy(factor){if(this.avatar)return this.avatar.lens(factor);this.zoom=clamp(this.zoom*factor,.35,9)}
   update(cam,time,dt){
     const {view,port}=this
     const selected=this.current,anchor=port.platform,s=port.state
@@ -499,6 +518,7 @@ export class StationVisit{
   }
   destroy(){
     const {view,port}=this
+    this.endWalk()
     port.focus=false;port.reserved=-1
     if(port.state)port.sync(this.u)
     view.cam.up.copy(up);view.cam.near=.002;view.cam.far=650;view.cam.updateProjectionMatrix()

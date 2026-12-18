@@ -22,7 +22,7 @@ function measure(scene){
   const name=e=>e.id||e.dataset.action||e.dataset.panel||e.getAttribute('aria-label')||e.classList[0]||e.tagName
   const overlaps=(a,b,pad=0)=>Math.min(a.right,b.right)>Math.max(a.left,b.left)+pad&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+pad
   const frame={left:0,right:innerWidth,top:0,bottom:innerHeight}
-  const groups=['.brand','#utilities','#scopes','#powers','#climatePin','#quick','#camera','#time','#summary','#activity','#parent','.localTitle','.districtNav','#residentInfo','.walkerHelp','.walkerPrompt','.walkerTitle','#pilotInfo','#pilotNav','#velocity','#pilotGuide','#tour','#brushBar','#powerMode','#catchUp','#drawer']
+  const groups=['.brand','#utilities','#scopes','#powers','#climatePin','#quick','#camera','#time','#summary','#activity','#parent','.localTitle','.districtNav','#residentInfo','.walkerHelp','.walkerPrompt','.walkerTitle','.deckMap','#pilotInfo','#pilotNav','#velocity','#pilotGuide','#tour','#brushBar','#powerMode','#catchUp','#drawer']
   const areas=groups.map(s=>document.querySelector(s)).filter(shown).map(e=>[name(e),bounds(e)]).filter(([,b])=>b.width*b.height>0)
   for(let i=0;i<areas.length;i++){
     const [id,box]=areas[i]
@@ -111,6 +111,8 @@ async function main(){
     await test('climate',()=>game.panels.open('climate'))
     await test('station',()=>{game.panels.close();game.enterStation()})
     await test('manifest',()=>game.panels.open('manifest'))
+    await test('aboard',()=>{game.panels.close();game.walk()})
+    await test('deckManifest',()=>game.panels.open('manifest'))
     await test('system',()=>{show(970,1)})
     await test('universe',()=>{show(970,3)})
     await test('fly',()=>{show(970,0);game.startFlight()})
