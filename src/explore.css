@@ -1,0 +1,112 @@
+/* Deep space */
+#chartUI{display:none}
+body.charting:not(.flying) #chartUI{display:block}
+:is(.charting,.surveying) :is(#powers,#activity,#quick){display:none!important}
+.charting #climatePin{display:none!important}
+body.charting #shade{background:linear-gradient(90deg,#030913ab,transparent 28%),linear-gradient(#0308178c,transparent 17%,transparent 79%,#030817a1)}
+body.charting #summary,body.surveying #summary{
+  display:block;
+  top:calc(var(--gap) + 82px);width:clamp(238px,19.8vw,310px);
+  pointer-events:auto;max-height:calc(100% - var(--gap) - 191px);overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:#89bbdc66 transparent;padding-right:3px
+}
+.mapScale,.courseActions,.mapShelf,.mapLinks,.orbitCount,.routeOrigin,.coordinate,.bodyShelf{display:flex;align-items:center;gap:7px}
+.mapScale{padding-bottom:11px;gap:12px}
+.mapScale button{color:var(--honey);font-size:15px;letter-spacing:.02em;font-weight:800;min-width:0}
+.mapScale .chartBack{font-size:12px;color:var(--soft);flex:none}
+.mapScale button span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.mapScale button:hover,.mapLinks button:hover{color:white}
+.courseSheet{padding:18px 16px 16px;border:1px solid #a2ddff34;border-radius:18px;background:linear-gradient(140deg,#152842e8,#071220da 75%);backdrop-filter:blur(16px);box-shadow:0 14px 52px #0003}
+.courseSheet .caps{color:#86e6ed;font-size:10.5px}
+.courseSheet h2{font:normal clamp(24px,2.5vw,39px)/1.12 var(--serif);letter-spacing:-.025em;margin:6px 0 10px;color:#fff7df;overflow-wrap:anywhere}
+.orbitCount{color:#e3eeff;font-size:13px}
+.routeOrigin{font-size:12px;color:#bccbe2;margin:9px 0 11px;padding:8px 0;border-block:1px solid #bddcf126}
+.routeOrigin span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.routeOrigin svg,.orbitCount svg{color:var(--gold);flex:none}
+.routeOrigin strong{color:var(--honey);margin-left:auto;white-space:nowrap}
+.regionInfo{color:var(--soft);font-size:12px}
+button.coordinate{font:500 12px/1.4 'IBM Plex Mono',monospace;color:#98d4e6;letter-spacing:.05em;margin:5px 0 11px;text-align:left;justify-content:flex-start;overflow-wrap:anywhere}
+button.coordinate:hover{color:#fff}
+.courseActions+.courseActions{margin-top:6px}
+.courseActions button,.mapShelf button,.mapLinks button,#chartControls button,.mapScale button,button.coordinate{display:inline-flex;align-items:center;gap:7px}
+.courseActions button,.mapShelf button,#chartControls button{font-size:12px;min-height:36px;font-weight:750;border:1px solid transparent;border-radius:10px;background:#bcd6ff12;color:#d5e6fc;padding:7px;justify-content:center;white-space:nowrap}
+.courseActions button:first-child{flex:1}
+.courseActions button:nth-child(2){width:34%;min-width:76px}
+.courseActions button.plot{background:linear-gradient(#fbe2a7,#ebbd73);color:#162233;text-shadow:none}
+.courseActions button:hover,.mapShelf button:hover,#chartControls button:hover{background:#355778;color:white}
+.courseActions button.plot:hover{background:#fff0cc;color:#131d2e}
+.mapShelf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:10px 0 11px;gap:6px}
+.mapShelf button,#chartControls button{border-color:#aadafc38;background:#0b172bd9;backdrop-filter:blur(12px)}
+.mapShelf button svg,.mapLinks button svg{color:var(--gold)}
+.mapLinks{gap:13px;flex-wrap:wrap;color:#c7d6ea}
+.mapLinks button{font-size:12px;font-weight:750;padding:4px 0}
+#chartRing,#chartHover{pointer-events:none;position:absolute;transform:translate(-50%,-50%);border-radius:100%;outline:1px solid #18203366}
+#chartRing{border:1px solid #ffda87e6;box-shadow:0 0 18px #ffc96d36,inset 0 0 10px #ffc96d14}
+#chartRing::before,#chartRing::after{content:"";position:absolute;background:var(--honey);width:10px;height:2px;top:calc(50% - 1px);border-radius:2px}
+#chartRing::before{left:-6px}
+#chartRing::after{right:-6px}
+#chartHover{top:-14px;left:-14px;width:28px;height:28px;border:1px solid #a4f4ff;box-shadow:0 0 12px #57b2ff4a}
+.charting .nodeTag{background:#071429bd;backdrop-filter:blur(5px);color:#b9cde4;border:1px solid #588fcd22;font-weight:750;font-size:11.5px}
+.charting .nodeTag.marked,.charting .nodeTag:hover{border-color:var(--gold);color:#ffe1a8;background:#111d31;padding:4px 8px}
+#chartControls,#chartScale{position:absolute;bottom:var(--gap);font-size:12px;display:flex;gap:8px;align-items:center;color:#c1d0e3}
+#chartControls{right:var(--edge);flex-direction:column;align-items:flex-end;bottom:calc(var(--gap) + 64px)}
+#chartControls button{padding:8px 11px;border-radius:24px}
+#chartControls button[aria-pressed=true]{color:#acfbf7;border-color:#59eff07a;background:#133649dc}
+#chartControls kbd{font:500 11px/1 monospace;border-radius:4px;border:1px solid #c0f0ff52;padding:3px 5px}
+#chartControls b{color:#ffe4b7}
+#chartScale{left:var(--edge);display:grid;grid-template-columns:1fr auto;gap:4px 11px}
+#chartScale i{display:block;width:17vh;height:7px;border:1px solid #bdddf5aa;border-top:none}
+#chartScale b{color:var(--honey);font-size:12px}
+#chartScale span{grid-column:1/-1;color:#cad9e7}
+.withPanel #chartControls{display:none}
+.bodyShelf{flex-wrap:wrap;margin:10px 0 0}
+.bodyShelf button.minorBtn{padding:6px 9px;font-size:12px}
+@media(max-height:730px),(max-width:1080px){
+ body.charting #summary,body.surveying #summary{top:81px;max-height:calc(100% - 173px);width:233px}
+ .courseSheet{padding:12px}
+ .courseSheet h2{font-size:25px;margin:5px 0 7px}
+ .courseActions button,.mapShelf button{font-size:11.5px;padding:6px;min-height:33px;gap:5px}
+ .mapScale{padding-bottom:8px}
+ .mapLinks{gap:10px}
+ #chartControls div{display:none}
+}
+@media(max-width:960px){
+ #chartScale{bottom:72px}
+ #chartScale i,#chartScale b{display:none}
+ body.charting #summary,body.surveying #summary{max-height:calc(100% - 186px)}
+}
+@media(max-height:630px){
+ .charting .mapLinks{display:none}
+ .charting .routeOrigin{margin:5px 0;padding:6px 0}
+ .charting .mapShelf{margin:7px 0 0}
+}
+@media(max-width:760px){
+ body.charting #summary,body.surveying #summary{width:min(213px,47vw);top:122px;max-height:calc(100% - 244px)}
+ .courseSheet{padding:10px;border-radius:12px}
+ .courseSheet h2{font-size:22px}
+ .courseActions button,.mapShelf button,.orbitCount,.routeOrigin,.mapScale button{font-size:11px}
+ .courseActions button:nth-child(2){min-width:49px}
+ .courseActions button svg,.mapShelf button svg,.mapScale .chartBack{display:none}
+ .mapShelf{grid-template-columns:1fr;gap:4px}
+ .mapShelf button{min-height:30px;padding:5px}
+ #chartScale{display:none}
+ #chartControls{right:var(--edge);bottom:216px}
+ body.charting .mapLinks{display:none}
+ .courseSheet .regionInfo,.courseSheet .caps{display:none}
+ .courseSheet .routeOrigin{margin:5px 0;padding:5px 0}
+ .courseSheet h2{margin:1px 0 5px;font-size:20px}
+ .charting .mapShelf{grid-template-columns:1fr 1fr}
+ .charting .mapShelf button{font-size:10.5px}
+ .charting .mapScale{display:block;padding-bottom:3px}
+ .charting .courseSheet button.coordinate{margin:6px 0 8px;font-size:10px}
+ .charting .courseActions button:first-child{padding:5px 3px}
+ .charting .courseActions button:nth-child(2){padding:5px 1px;width:33%}
+ .charting .mapScale button span{max-width:130px}
+ .mapLinks{gap:7px}
+}
+@media(max-height:565px){
+ body.charting #summary,body.surveying #summary{top:62px;max-height:calc(100% - 120px)}
+ #chartScale{display:none}
+ .courseSheet .regionInfo{display:none}
+ .courseSheet button.coordinate{margin:3px 0 6px}
+}

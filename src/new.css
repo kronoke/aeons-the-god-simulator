@@ -1,0 +1,109 @@
+/* New universe, with the live starting globe as the illustration. */
+.configuring :is(#hud,#markers,#shade,#exitCinema,#effect,#drawer,#powerMode,#tooltip){display:none!important}
+#creation{position:absolute;inset:0;z-index:12;background:linear-gradient(90deg,#060c18f7 3%,#07101fe8 36%,#0a132300 65%),linear-gradient(0deg,#030914cc,transparent 22%);overflow:auto;overscroll-behavior:contain}
+.newShell{display:flex;width:100%;min-height:100%;align-items:center;position:relative;justify-content:space-between}
+.newForm{margin:34px 0 30px clamp(45px,7.1vw,174px);width:min(43vw,545px);isolation:isolate}
+.smallBrand,.newActions,.newRows,.duration,.fixedPace,.seedInput,.origLabel,#startGame,.cancelNew{display:flex;align-items:center}
+.smallBrand{gap:14px;color:var(--gold);font:600 19px var(--classic);letter-spacing:.31em}
+.smallBrand svg{width:45px;height:45px}
+.newForm h1{font:normal clamp(35px,3.52vw,63px)/1.12 var(--serif);letter-spacing:-.03em;margin:20px 0 9px}
+.newIntro{font-size:14px;color:var(--soft);font-weight:500}
+#creation fieldset{padding:0;border:0;margin:27px 0 0;min-inline-size:0}
+#creation legend{font-size:14px;color:#f8dfad;font-weight:700;padding:0 0 12px;letter-spacing:.016em}
+#creation legend small{color:#b0bfd4;font-weight:520;margin-left:3px}
+.lengths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lengths button{border:1px solid #dbe6ff30;background:#152336a6;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:680;color:#e6edfa;min-height:43px;padding:0 15px;font-size:13px}
+#creation button[aria-pressed=true]{border-color:#f2c77e;background:linear-gradient(127deg,#8b5c2552,#97734221);box-shadow:inset 0 0 20px #d9a04d0d;color:#ffe1a1}
+.lengths button:hover,.cancelNew:hover{background:#2a3c56cc;color:white}
+.fixedPace,.preserve,#creationStatus,#durationHint{font-size:12px;color:#abbcd1}
+.lengths button span{opacity:.8;font:500 12px Plex,monospace}
+.duration{margin-top:13px;gap:10px;font-size:13px}
+#creation input,#creation select{background:#0b1726dc;border:1px solid #9ebcdb49;border-radius:8px;padding:8px 10px;color:#e1e9f2;font-size:13px;min-width:0;font-variant-numeric:tabular-nums}
+#creation input{user-select:text}
+#newHours{width:77px}
+#durationHint{color:#91dad5;margin-left:auto;font-variant-numeric:tabular-nums}
+.fixedPace{gap:7px;margin-top:10px}
+.newRows{gap:10px 12px;font-size:12px;border-top:1px solid var(--rule);margin-top:21px;padding-top:17px;display:grid;grid-template-columns:auto 1fr auto 1.26fr}
+.seedInput{position:relative;min-width:0}
+#creation #newSeed{width:100%;padding-right:35px}
+.seedInput button{position:absolute;right:1px;height:35px;width:32px;color:var(--gold)}
+.newActions{gap:14px;margin-top:21px}
+#startGame{background:linear-gradient(105deg,#ffdfa3,#dfae61);font-weight:790;color:#241b11;justify-content:center;gap:13px;min-height:52px;border-radius:12px;padding:0 20px;flex:1;font-size:15px;box-shadow:0 4px 22px #eca14314}
+#startGame svg:last-of-type{margin-left:auto}
+#startGame:hover{filter:brightness(1.08)}
+.cancelNew{color:#c7d6e5;font-weight:650;min-height:48px;padding:0 14px;border-radius:10px;gap:8px}
+#creationStatus:not(:empty){color:#ffbd88;margin-top:10px}
+.preserve{margin-top:11px}
+.originPreview{position:absolute;text-align:center;bottom:6%;right:25%;transform:translateX(50%);text-shadow:0 3px 18px #020a12}
+.origLabel{gap:8px;justify-content:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.17em;color:var(--gold)}
+.originPreview h2{font:normal clamp(31px,3vw,52px) var(--serif);margin:.08em 0}
+.originPreview i{font-style:normal;color:var(--gold);font-size:10px;padding:0 6px}
+.originPreview small{display:block;margin-top:6px;color:var(--soft)}
+@media(max-height:820px){
+ .newForm{margin-block:20px}.smallBrand svg{height:36px;width:36px}.newForm h1{margin:12px 0 6px;font-size:clamp(31px,3.14vw,46px)}
+ #creation fieldset{margin-top:18px}#creation legend{padding-bottom:9px}
+ .lengths button{min-height:38px}.newRows{margin-top:14px;padding-top:14px}
+ .newActions{margin-top:16px}.originPreview{bottom:4%}
+}
+@media(max-width:1120px){.newForm{margin-left:4vw;width:max(398px,46vw)}.lengths button{padding:0 9px}.newRows{grid-template-columns:1fr 1.18fr}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #creation{background:linear-gradient(150deg,#040c1bea 6%,#07111f9e 86%),linear-gradient(0deg,#030914ef,transparent 96%)}
+ .newShell{flex-direction:column-reverse;justify-content:center;padding:22px 0}
+ .newForm{margin:0;width:min(89vw,480px)}.smallBrand{display:none}
+ .originPreview{position:static;transform:none;text-align:left;width:min(89vw,480px);padding-bottom:12px;border-bottom:1px solid var(--rule)}
+ .originPreview .origLabel{justify-content:start}.originPreview h2{font-size:26px}.originPreview small{display:none}
+ .newRows{grid-template-columns:auto 1fr auto 1.18fr}
+}
+@media(max-width:530px){
+ .newRows{grid-template-columns:1fr 1fr}.lengths button{padding:0 7px;font-size:12px;gap:3px}
+ .duration,#durationHint,.fixedPace{font-size:11px}.newActions{gap:5px}#startGame{font-size:13px;padding:0 13px}.cancelNew{padding:0 9px;font-size:12px}
+}
+@media(max-width:1240px){#controls button{width:42px}}
+@media(max-width:840px){#controls button{width:38px;font-size:13px}}
+@media(max-width:420px){#controls button{width:33px;font-size:12px}}
+
+.govLinks,.atlasBar,.orders,.splitBar,.allocation,.govLinks button,.atlasBar button,.orders button{display:flex;align-items:center}
+.govLinks,.atlasBar,.orders{gap:6px;flex-wrap:wrap}
+.govLinks{margin-top:11px}
+.govLinks button,.atlasBar button,.orders button{padding:8px 12px;font-size:12px;font-weight:700;border:1px solid #bdd8fb36;background:#0c182be6;color:#bcd0e3;border-radius:10px;justify-content:center;gap:6px;flex:1;white-space:nowrap}
+.govLinks button{padding:7px;flex:0 1 auto}
+.govLinks button.war{color:#ffb496;border-color:#ff916665}
+.govLinks button:hover,.atlasBar button:hover,.orders button:hover,.atlasBar button[aria-pressed=true],.orders button[aria-pressed=true]{color:#ffda96;border-color:#f2c7798f;background:#41301e}
+.atlasBar,.orders{margin-bottom:18px}
+.orders button{flex-basis:45%}
+.splitBar{background:#091126;height:9px;border-radius:7px;overflow:hidden;margin:10px 0 14px}
+.splitBar i{height:100%}
+.allocation{gap:9px;font-size:12px;color:var(--soft);margin:10px 0}
+.allocation b{font-weight:600;color:#f5e7c8}
+.allocation span{margin-left:auto}
+.allocation i{width:9px;height:9px;border-radius:60%}
+.chartHint{font-size:11.5px;color:var(--dim);margin:5px 0 12px}
+@media(max-width:800px),(max-height:670px){.govLinks button{padding:6px;font-size:11px;gap:4px}.govLinks button svg{display:none}.govLinks{margin-top:4px}}
+
+
+.rankEntry{margin:7px 0;padding:6px 9px;border:1px solid #82a5de24;border-radius:14px;background:#111f33}
+.rankEntry>button:first-child{display:flex;width:100%;align-items:center;gap:11px;padding:6px 3px;text-align:left}
+.rankEntry>button i{font:700 18px Georgia,serif;text-align:center;width:27px;color:var(--gold)}
+.rankEntry>button span{flex:1}
+.rankEntry>button strong{font-size:15px;color:var(--hue)}
+.rankEntry>button small{display:block;color:var(--soft);font-size:10px;margin-top:3px}
+.rankParts{margin:7px 0;padding:11px 6px 3px;border-top:1px solid #b5d5ff21}
+.rankParts>span{display:flex;gap:9px;align-items:center;font-size:11px;margin:1px 0;color:var(--soft)}
+.rankParts>span b{min-width:26px;text-align:right}
+.rankParts .track{margin:3px 0 3px auto;width:50%}
+.rankEntry .wideBtn{margin:8px 0 2px}
+
+
+#powers .ultimate{--p:#ffc879;background:linear-gradient(140deg,#27375a,#25183b);border-color:#edc181}
+#panelBody .warning{background:#421f2980;color:#ffb994;border-color:#ffa27547}
+.choiceActions,.persons{display:flex;gap:6px;flex-wrap:wrap}
+.choiceActions button,.persons button{padding:8px 11px;border-radius:10px;font-size:12px;background:#9ac2ff10}
+.choiceActions button{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;color:#ffbf94;background:#ff986813;margin-top:8px}
+.persons button[aria-pressed=true],.persons button:hover,.choiceActions button:hover{background:#fbc67626;color:#ffe0a4}
+.ended #summary{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:min(392px,90%);display:flex;flex-direction:column;gap:12px;align-items:center;animation:fadeback 5s both}
+.ended #summary h2{font:500 36px Georgia,serif;margin:0}
+.ended #summary p{font-size:14px;color:var(--soft)}
+.ended :is(#activity,#scopes,#powers,#time,#camera,#quick,#markers){display:none!important}
+@keyframes fadeback{0%,62%{opacity:0}100%{opacity:1}}
+@media(max-height:710px){#powers .power{--size:39px}}
+@media(max-width:480px){#powers .power{--size:36px}#powers{gap:5px}}

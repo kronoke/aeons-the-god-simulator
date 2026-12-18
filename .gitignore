@@ -1,0 +1,40 @@
+# Dependencies and local/native build products
+node_modules/
+.cache/
+vendor/
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.res
+*.zip
+*.mp4
+SHA256SUMS.txt
+
+# Browser profiles, test output and private production notes
+preview/
+Screenshots/
+PUBLISHING.md
+PLAYTEST.md
+QA-REPORT.md
+*.log
+*.aeons
+!Examples/01 - A medieval neighborhood.aeons
+!Examples/02 - The first simulation.aeons
+!Examples/03 - First contact.aeons
+!Examples/04 - The connected universe.aeons
+
+# Local settings and credentials
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+.npmrc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

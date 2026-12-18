@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ico binary
+*.jpg binary
+*.png binary
+*.webp binary
+Aeons.html -text -diff linguist-generated=true
+THIRD-PARTY-NOTICES.txt text eol=crlf

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aeons: The God Simulator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050913">
+<meta name="description" content="Aeons: The God Simulator. Watch civilizations grow from the first campfire to the stars. Intervene and explore whenever you like.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='9' fill='%230b1726'/%3E%3Ccircle cx='20' cy='20' r='12' stroke='%23edc880' fill='none'/%3E%3Cpath d='M20 1L23 17L35 20L23 23L20 39L17 23L5 20L17 17Z' fill='%23edc880'/%3E%3C/svg%3E">
+<!--style-->
+</head>
+<body>
+<div id="stage"></div>
+<div id="shade"></div>
+<div id="markers"></div>
+<div id="brushTrail" aria-hidden="true"></div>
+<div id="brushCursor" hidden aria-hidden="true"></div>
+<div id="brushBar" hidden aria-label="Active world brush"></div>
+<main id="hud">
+  <header>
+    <button class="brand" data-action="about" aria-label="Aeons: The God Simulator guide"></button>
+    <nav id="scopes" aria-label="Map scale"></nav>
+    <div id="utilities"></div>
+  </header>
+  <div id="parent"></div>
+  <section id="bridge" aria-label="Free flight"><div id="sights"></div>
+    <aside id="pilotInfo"></aside><nav id="pilotNav"></nav>
+    <div id="velocity"></div><div id="pilotGuide"></div><i id="reticle"></i>
+  </section>
+  <div id="neighborhood"></div>
+  <div id="walker"></div>
+  <aside id="residentInfo"></aside>
+  <aside id="summary"></aside>
+  <section id="chartUI" aria-label="Star map">
+    <div id="chartRing" hidden></div><div id="chartHover" hidden></div>
+    <div id="chartControls"></div>
+    <div id="chartScale"><i></i><b id="chartDistance"></b><span id="chartCount"></span></div>
+  </section>
+  <aside id="activity">
+    <button data-panel="chronicle" class="journalHeading"></button>
+    <div id="recent"></div>
+  </aside>
+  <div id="powers" aria-label="Divine powers"></div>
+  <button id="climatePin" class="minorBtn" data-panel="climate" aria-label="Climate and space weather" data-title="Climate & sky" data-desc="L · Conditions, forecasts, maps and disaster relief." hidden></button>
+  <div id="quick"></div>
+  <div id="time">
+    <button id="date" data-panel="time" aria-label="World time and pace"></button>
+    <div id="controls"></div>
+  </div>
+  <div id="camera"></div>
+  <div id="tour" hidden></div>
+</main>
+<button id="exitCinema" data-action="cinema">Show controls</button>
+<div id="effect"></div>
+<div id="catchUp" hidden><span></span><button data-action="stay">Stay here</button></div>
+<div id="historyLoad" hidden role="status"><div><div class="caps">Aeons</div><h2>Restoring history</h2><progress max="1" value="0"></progress><p></p><button id="stopLoad" hidden>Cancel</button></div></div>
+<aside id="drawer" role="region" aria-labelledby="drawerHeading" hidden></aside>
+<div id="powerMode" hidden></div>
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<section id="creation" hidden aria-label="Create a universe"></section>
+<div id="pop" hidden></div>
+<section id="transmission" hidden role="dialog" aria-label="Incoming transmission" aria-modal="true" tabindex="-1"></section>
+<div id="loading"><div class="loadMark"></div><div id="loadingName">Aeons<span class="epithet">The God Simulator</span></div><small>Gathering stardust</small></div>
+<input id="import" type="file" accept=".aeons,.json,application/json" hidden>
+<!--notices-->
+<!--game-->
+</body>
+</html>
