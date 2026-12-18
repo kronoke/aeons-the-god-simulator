@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {CIVS,STARS,GALAXIES,clamp,hash,format,quantity,short,starMeta,galaxyMeta} from './core.js'
+import {CIVS,AGES,STARS,GALAXIES,clamp,hash,format,quantity,short,starMeta,galaxyMeta} from './core.js'
 import {compact,knownAddress,galactic,solar,field,offset,address,LY,labelDistance,keyOf,mapScale,mapClamp,coordinates,galaxyShape} from './space.js'
 import {reachable} from './fate.js'
 import {dispose,halo,line} from './shape.js'
@@ -46,13 +46,14 @@ export class StarChart {
     const index=all?initial?.g:initial?.g===this.g&&initial.s>=0?initial.s:null
     const candidate=index??this.departure??this.nodes.find(n=>n.known)?.i??this.nodes[0]?.i??this.light.sparse.find(q=>!u.starLost(this.g,q.index))?.index
     this.choose(candidate,false)
+    this.following=state?.following===true&&!this.free
     document.body.classList.add('charting')
   }
   firstGalaxy(){
     const {index}=field(this.seed,null,120+this.u.voids.size*4).find(q=>!this.u.voids.has(q.index))
     return address(this.seed,index)
   }
-  snapshot(){return this.chosen?{g:this.g,origin:compact(this.origin),chosen:compact(this.chosen),free:this.free}:undefined}
+  snapshot(){return this.chosen?{g:this.g,origin:compact(this.origin),chosen:compact(this.chosen),free:this.free,following:this.following}:undefined}
   xyz(i){return this.all?galactic(this.seed,i):solar(this.seed,this.g,i)}
   destination(i){
     if(!this.names.has(i)){
@@ -66,6 +67,7 @@ export class StarChart {
     const ref={g:this.all?i:this.g,s:this.all?-1:i,ix:-1}
     if(!reachable(this.u,ref))return
     const old=this.selected
+    this.following=false
     this.selected=i
     this.chosen=this.destination(i)
     if(old!==i)this.mapRoute()
@@ -277,6 +279,9 @@ export class StarChart {
     html+='<div class="mapShelf">'+htmlButton('book','compass','Locations')+htmlButton('random','spark','Surprise me')+
       '<button data-panel="divinity">'+icon('universe',16)+'Powers</button><button data-panel="species">'+icon('tribe',16)+'Species</button></div>'
     html+='<div class="mapLinks"><button data-action="origin">'+icon('home',15)+'Home</button><button data-panel="atlas">'+icon('book',15)+'Atlas</button><button data-panel="leaders">'+icon('crown',15)+'Top 10</button></div>'
+    const seen=u.regions.filter(r=>u.visible(r)).length
+    html+='<div class="chartCensus"><button data-panel="ages">'+icon(AGES[u.observer.age].icon,15)+AGES[u.observer.age].name+'</button>'+
+      '<div><span>Galaxies <b>'+seen+'</b></span> <span>Known species <b>'+u.seen.size+'</b></span></div></div>'
     put('summary',html)
     put('recent','');put('quick','')
     put('chartControls','<button data-chart="free" aria-pressed="'+this.free+'">'+icon('compass',17)+'Free camera'+' <kbd>X</kbd></button>'+
@@ -284,6 +289,7 @@ export class StarChart {
   }
   command(game,op){
     const v=this.view,p=this.chosen
+    this.following=false
     if(!p)return
     const cross=op==='up'
     if(op==='enter'&&this.all||cross){

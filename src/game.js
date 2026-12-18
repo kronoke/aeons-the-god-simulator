@@ -6,7 +6,7 @@ import {POWERS,Universe,colonyTowns} from './sim.js'
 import {leaderRef,leaderTarget,resolveLeader} from './leadership.js'
 import {Sparkle} from './ruinSpace.js'
 import {affected,FATES,reachable} from './fate.js'
-import {address,compact,knownAddress,keyOf} from './space.js'
+import {address,compact,knownAddress,keyOf,field} from './space.js'
 import {Clock,timeLabel} from './chronology.js'
 import {HUD,$,btn,esc} from './hud.js'
 import {Panels} from './panels.js'
@@ -464,7 +464,7 @@ export class Game {
   }
   showChart(mode,p){
     const v=this.view,u=this.u
-    const origin=v.flight?.anchor||v.chart?.origin||v.remote||knownAddress(v.id,-1)
+    const origin=v.flight?.anchor||v.chart?.origin||v.remote||knownAddress(v.id,v.ix)
     const g=p?.g??origin.g
     const id=g<GALAXIES?(p?.mapped&&p.s>=0?p.id:Math.floor(v.id/STARS)===g?v.id:g*STARS):v.id
     const chosen=mode===3?{g,s:-1,ix:-1}:p?.s>=0?{g,s:p.s,ix:-1}:undefined
@@ -476,11 +476,27 @@ export class Game {
     if(mode===v.mode&&!v.flight&&!v.station&&!v.detail){
       v.reset();this.panels.close();this.refresh();this.save();return
     }
-    const p=v.flight?.target||v.chart?.chosen||v.remote
+    let p=v.flight?.target||v.chart?.chosen||v.remote
     if(mode>=2)return this.showChart(mode,p)
     if(p){
-      if(p.s<0)return this.showChart(2,p)
-      const chosen=mode?-1:p.ix>=0?p.ix:p.mapped&&p.id===v.id&&!u.lost(v.id,v.ix)?v.ix:p.star.kind
+      // The scale buttons can skip a level. Prefer the world we came
+      // from, then a settled star or a surviving survey star in that galaxy.
+      if(p.s<0){
+        const origin=v.chart?.origin||v.flight?.anchor
+        if(origin?.g===p.g&&origin.s>=0&&reachable(u,origin))p=origin
+        else{
+          const g=p.g
+          const known=Array.from({length:g<GALAXIES?STARS:0},(_,j)=>j).filter(j=>!u.starLost(g,j))
+          const s=known.find(j=>u.visible(u.systems[g*STARS+j]))??known[0]??
+            field(u.seed,g,32+u.deadStars.size).find(q=>!u.starLost(g,q.index))?.index
+          if(s===undefined)return this.showChart(2,p)
+          p=address(u.seed,g,s)
+        }
+      }
+      const origin=v.chart?.origin
+      const previous=origin?.g===p.g&&origin.s===p.s&&origin.ix>=0?origin.ix:p.mapped&&p.id===v.id?v.ix:-1
+      const chosen=mode?-1:[p.ix,previous,p.star.kind,...p.star.solid,...Array.from({length:p.star.count},(_,i)=>i)]
+        .find(ix=>ix>=0&&reachable(u,{g:p.g,s:p.s,ix}))??-1
       return this.openDestination({g:p.g,s:p.s,ix:chosen})
     }
     this.open(mode,v.id,v.ix)
@@ -1285,7 +1301,10 @@ export class Game {
     if(this.unlocked!==null){
       const scope=this.unlocked
       this.unlocked=null
-      if(this.prefs.follow&&!this.view.remote&&!this.view.chart&&!this.view.flight&&!this.view.station&&!this.tour.active&&!this.panels.type&&!this.power&&!this.brush.tool&&!this.cinema&&!this.view.detail&&this.view.nav.zoom<2&&scope>this.view.mode)this.open(scope,this.u.observer.home,this.u.observer.homeIx)
+      const v=this.view
+      if(this.prefs.follow&&!v.remote&&(!v.chart||v.chart.following)&&!v.flight&&!v.station&&!this.tour.active&&!this.panels.type&&!this.power&&!this.brush.tool&&!this.cinema&&!v.detail&&v.nav.zoom<2&&scope>v.mode){
+        this.open(scope,this.u.observer.home,this.u.observer.homeIx,{chart:{following:true}})
+      }
       this.hud.toast('Human exploration reaches the '+SCOPES[scope].toLowerCase()+' scale.','universe',6600)
       this.music.cue('age')
       this.notice=null

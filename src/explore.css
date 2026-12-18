@@ -60,6 +60,13 @@ button.coordinate:hover{color:#fff}
 #chartScale span{grid-column:1/-1;color:#cad9e7}
 .withPanel #chartControls{display:none}
 .bodyShelf{flex-wrap:wrap;margin:10px 0 0}
+.chartCensus{border-top:1px solid #bddcf12b;padding-top:9px;margin-top:10px;font-size:11px;color:#bacedf}
+.chartCensus button,.chartCensus>div{display:flex;align-items:center;gap:6px}
+.chartCensus button{color:var(--honey);font-size:12px;font-weight:800;margin-bottom:4px}
+.chartCensus button:hover{color:white}
+.chartCensus>div{justify-content:space-between;flex-wrap:wrap}
+.chartCensus b{color:white}
+@media(max-height:630px),(max-width:760px){.chartCensus{margin-top:6px;padding-top:6px;font-size:10px}}
 .bodyShelf button.minorBtn{padding:6px 9px;font-size:12px}
 @media(max-height:730px),(max-width:1080px){
  body.charting #summary,body.surveying #summary{top:81px;max-height:calc(100% - 173px);width:233px}

@@ -218,6 +218,7 @@ export class View {
     if(snap)Object.assign(n,{yaw:n.targetYaw,pitch:n.targetPitch,zoom:n.targetZoom})
   }
   orbit(dx,dy,pan=false) {
+    if(this.chart)this.chart.following=false
     if(this.flight)return this.flight.orbit(dx,dy,pan)
     if(this.station)return this.station.orbit(dx,dy)
     if(this.detail){this.detail.orbit(dx,dy,pan);return}
@@ -241,7 +242,7 @@ export class View {
   }
   zoomBy(factor,target) {
     if(this.flight)return this.flight.zoomBy(factor)
-    if(this.chart)return this.chart.zoomAt(factor,target)
+    if(this.chart){this.chart.following=false;return this.chart.zoomAt(factor,target)}
     if(this.station)return this.station.zoomBy(factor)
     if(this.detail){this.detail.zoomBy(factor,target);return}
     const n=this.nav
